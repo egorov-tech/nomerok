@@ -26,7 +26,7 @@ const save = () => {
 const query = new URLSearchParams(location.search);
 let state = load();
 let choice = { plan: query.get('plan') || state.plan || 'full', term: query.get('term') || '3' };
-if (!PLANS[choice.plan]) choice.plan = 'full';
+if (!Object.hasOwn(PLANS, choice.plan)) choice.plan = 'full';
 if (!['1', '3', '12'].includes(choice.term)) choice.term = '3';
 
 const days = (n) => `${n} ${{ one: 'день', few: 'дня' }[new Intl.PluralRules('ru').select(n)] ?? 'дней'}`;
@@ -41,10 +41,17 @@ function draw() {
   text('plan', active ? PLANS[state.plan] : 'Подписки нет');
   text('left', active ? left : '0 дней');
   text('until', active ? date(state.until) : 'после тестовой оплаты');
-  text('traffic', active ? `${data.traffic[state.plan]} ГБ в месяц` : 'после тестовой оплаты');
+  text('traffic', `${data.traffic[active ? state.plan : choice.plan]} ГБ в месяц`);
+  text('limit', `${data.traffic[choice.plan]} ГБ в месяц`);
+  text('total', `Итого ${data.prices[choice.plan][choice.term].toLocaleString('ru-RU')} ₽`);
   text('count', `${state.devices.length} из ${data.devices}`);
   text('bot-text', active ? `Подписка «${PLANS[state.plan]}» работает до ${date(state.until)}. Осталось ${left}.` : 'Подписки пока нет. Выберите тариф и проведите тестовую оплату.');
   $('needs').forEach((el) => (el.disabled = !active));
+  const full = state.devices.length >= data.devices;
+  $('add').forEach((button) => {
+    button.disabled = !active || full;
+    button.textContent = full ? 'Все устройства подключены' : 'Подключить устройство';
+  });
   $('devices').forEach((list) =>
     list.replaceChildren(
       ...Array.from({ length: data.devices }, (_, i) => {

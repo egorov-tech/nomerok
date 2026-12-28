@@ -44,3 +44,11 @@ document.addEventListener('keydown', (e) => {
   menu.open = false;
   menu.querySelector('summary').focus();
 });
+
+menu.querySelector('nav').addEventListener('click', (event) => {
+  if (event.target.closest('a')) menu.open = false;
+});
+document.addEventListener('focusin', (event) => {
+  if (!menu.contains(event.target)) menu.open = false;
+});
+matchMedia('(max-width: 1000px)').addEventListener('change', () => { menu.open = false; });
