@@ -1,0 +1,231 @@
+/* Столбик разделов. На широком экране стоит справа в своей колонке, на узком свёрнут в значок (src/js/rail.js) */
+:root {
+  --rail: 0px;
+}
+.read {
+  position: relative;
+}
+.flow {
+  container-type: inline-size;
+  margin-inline: var(--frame) calc(var(--frame) + var(--rail));
+}
+.flow .sheet {
+  margin-inline: 0;
+}
+.rail {
+  position: absolute;
+  z-index: 6;
+  inset: 0 var(--frame) 0 auto;
+  width: var(--rail);
+  pointer-events: none;
+}
+.rail nav {
+  position: sticky;
+  top: 0;
+  color: var(--g);
+  font-weight: 600;
+}
+.rl-c {
+  perspective: 60rem;
+}
+.rl-l,
+.rl-b,
+.rl-c > * {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  visibility: hidden;
+  transition:
+    transform 0.34s var(--ease),
+    opacity 0.2s,
+    visibility 0s 0.34s;
+}
+.rl-c > * {
+  border-block-color: var(--line-s);
+  border-top: 0;
+  transform: rotateX(-88deg);
+  transform-origin: 50% 0;
+  opacity: 0;
+}
+.rail.on :is(.rl-l, .rl-b),
+.rail.open .rl-c > * {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    transform 0.42s var(--ease) calc(var(--i, 0) * 45ms),
+    opacity 0.12s calc(var(--i, 0) * 45ms),
+    background-color 0.2s,
+    color 0.2s;
+}
+.rail a {
+  text-decoration: none;
+}
+.rl-l,
+.rl-b {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: var(--head);
+  padding: 0 1.25rem;
+  font-size: 1.125rem;
+  opacity: 0;
+  transform: translateY(-100%);
+}
+.rail svg {
+  width: 2.125rem;
+  flex: none;
+}
+.rl-s {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: clamp(2.75rem, 6.2vh, 3.5rem);
+  padding: 0 1.25rem;
+}
+.rl-s span {
+  transition: transform 0.3s var(--ease);
+}
+.rl-s i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--brass);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+.rl-s:not([aria-current]) i {
+  visibility: hidden;
+}
+.rail .rl-s[aria-current] {
+  background: var(--g);
+  color: #fff;
+}
+.rl-s[aria-current] span {
+  transform: translateX(0.375rem);
+}
+.rl-p,
+.rl-b {
+  display: none;
+}
+.rl-n {
+  padding: 1.25rem;
+  font-weight: 500;
+  font-size: 1rem;
+}
+.rail .rl-n svg {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  fill: #aebac6;
+}
+.rl-n rect.t {
+  fill: var(--g);
+}
+.rl-n rect.nx {
+  fill: var(--brass);
+}
+.rail .rl-go {
+  border-bottom-color: var(--line);
+  background: var(--brass);
+}
+.rl-go a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.5rem;
+}
+.rail :focus-visible {
+  outline-offset: -5px;
+}
+@media (hover: hover) {
+  .rail .rl-s:not([aria-current]):hover {
+    background: var(--mist2);
+  }
+  .rail .rl-go:hover {
+    background: #ebbd78;
+  }
+}
+@media (max-height: 43rem) {
+  .rl-n {
+    display: none;
+  }
+}
+@media (min-width: 1240px) {
+  :root {
+    --rail: 14.5rem;
+  }
+  html:has(.rail) {
+    scroll-padding-top: 0;
+  }
+}
+@media (max-width: 1239px) {
+  html:has(.rail) {
+    scroll-padding-top: 1rem;
+  }
+  .rail {
+    width: min(17.5rem, 100vw);
+  }
+  .rail nav {
+    display: grid;
+    justify-items: end;
+  }
+  .rl-l,
+  .rl-n {
+    display: none;
+  }
+  .rl-b {
+    display: flex;
+    height: 3.25rem;
+    padding: 0 1.125rem 0 0.75rem;
+    font-size: 1.0625rem;
+  }
+  .rl-b b {
+    font-weight: 600;
+  }
+  .rl-b:after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: -0.25rem 0 0 0.25rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+  .rail.open .rl-b {
+    background: var(--g);
+    color: #fff;
+  }
+  .rail.open .rl-b:after {
+    margin-top: 0.25rem;
+    transform: rotate(225deg);
+  }
+  .rl-c {
+    width: 100%;
+    max-height: calc(100dvh - 3.25rem);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+  .rl-s,
+  .rl-p {
+    display: flex;
+    align-items: center;
+    height: 3rem;
+    padding: 0 1.25rem;
+  }
+  .rail .rl-p {
+    background: var(--mist2);
+    font-weight: 500;
+    height: 2.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rl-c > * {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.rail) {
+    scroll-behavior: smooth;
+  }
+}

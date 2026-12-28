@@ -1,0 +1,154 @@
+/* Строгая сетка: рама, ячейки, линии в 1 px, прямые углы. Скруглены только сами пластины.
+   Размеры в rem: корень растёт с экраном шире 1440, поэтому пропорции макета сохраняются */
+:root {
+  --g: #10141a;
+  --g2: #1b222c;
+  --brass: #d9a75c;
+  --brass-ink: #80551a;
+  --mist: #dde3e9;
+  --mist2: #c9d2db;
+  --ink2: #3c4857;
+  --light: #eef1f4;
+  --light2: #b4bfcb;
+  --line: #10141a;
+  --line-d: #3a4655;
+  --line-s: #10141a2e; /* внутри блока: тише, чем рама */
+  --frame: max(1.5rem, calc((100vw - 87rem) / 2));
+  --cell: clamp(1.25rem, 2.3vw, 2.25rem);
+  --in: calc(var(--frame) + var(--cell));
+  --gap: clamp(2.5rem, 3.8vw, 3.75rem);
+  --head: 4.5rem;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --display: Sofia, Onest, 'Arial Narrow', sans-serif;
+}
+html {
+  font-size: clamp(100%, 0.25rem + 0.8333vw, 137.5%);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--head) + 1rem);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  font:
+    400 1.0625rem/1.5 Onest,
+    Onest-fb,
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--mist);
+  color: var(--g);
+  overflow-x: clip;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+img,
+svg,
+canvas {
+  display: block;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -5rem;
+  z-index: 9;
+  background: var(--g);
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+.skip:focus {
+  top: 0.75rem;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 800;
+}
+h1 {
+  font-size: clamp(4rem, 9vw, 8.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+}
+h2 {
+  font-size: clamp(2.625rem, 4.9vw, 4.625rem);
+  line-height: 0.92;
+  letter-spacing: -0.008em;
+}
+.flow h2 {
+  font-size: clamp(2.625rem, 5.2cqi, 4.625rem);
+}
+h3 {
+  font-weight: 600;
+  font-size: 1.3125rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+p,
+li,
+dd,
+dt,
+summary {
+  text-wrap: pretty;
+}
+.lead {
+  font-size: 1.1875rem;
+  color: var(--ink2);
+  max-width: 34em;
+}
+@media (max-width: 820px) {
+  :root {
+    --frame: 0px;
+    --cell: 1.25rem;
+  }
+  .lead {
+    font-size: 1.125rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

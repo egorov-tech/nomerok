@@ -1,0 +1,83 @@
+/* Onest, только нужные начертания и наборы знаков */
+@font-face {
+  font-family: Onest;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/Onest-400-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Onest;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/Onest-400-normal-latin.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20BD, U+2122, U+2212,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Onest;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/Onest-500-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Onest;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/Onest-500-normal-latin.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20BD, U+2122, U+2212,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Onest;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/Onest-600-normal-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Onest;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/Onest-600-normal-latin.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20BD, U+2122, U+2212,
+    U+FEFF, U+FFFD;
+}
+/* Запасной шрифт с шириной и высотой Onest: при загрузке основного строки не прыгают */
+@font-face {
+  font-family: Onest-fb;
+  font-weight: 400;
+  src: local('Arial');
+  size-adjust: 103.5%;
+  ascent-override: 93.7%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: Onest-fb;
+  font-weight: 500 600;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 98.8%;
+  ascent-override: 98.2%;
+  descent-override: 30.4%;
+  line-gap-override: 0%;
+}
+/* Sofia Sans Extra Condensed 800 (OFL): заголовки и цены */
+@font-face {
+  font-family: Sofia;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/Sofia-800-cyrillic.woff2) format('woff2');
+  unicode-range: U+0401, U+0410-0451, U+2116;
+}
+@font-face {
+  font-family: Sofia;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/Sofia-800-latin.woff2) format('woff2');
+  unicode-range: U+0020-00BB, U+2013-2014;
+}

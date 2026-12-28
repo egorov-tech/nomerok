@@ -1,0 +1,31 @@
+/* Переключатель: срок тарифа, устройство */
+.seg {
+  display: flex;
+  border: 1px solid var(--line);
+}
+.seg button {
+  flex: 1;
+  min-height: 3.125rem;
+  padding: 0 1.125rem;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.seg button + button {
+  border-left: 1px solid var(--line);
+}
+.seg button:focus-visible {
+  outline-offset: -5px;
+}
+.seg button[aria-pressed='true'] {
+  background: var(--g);
+  color: #fff;
+}
+@media (hover: hover) {
+  .seg button[aria-pressed='false']:hover {
+    background: #10141a1a;
+  }
+}

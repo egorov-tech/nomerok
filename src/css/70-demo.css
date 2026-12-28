@@ -1,0 +1,120 @@
+/* Тестовая подписка: три окна с одним состоянием */
+.demo-h {
+  padding: calc(var(--head) + var(--gap)) var(--cell) var(--gap);
+}
+.demo-h .lead {
+  margin-top: 1.5rem;
+}
+.demo-tag {
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: var(--brass-ink);
+}
+.views {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.views > .cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.views .btn {
+  padding-inline: 1rem;
+}
+.views .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.v-plan {
+  margin-top: 0.5rem;
+  color: var(--ink2);
+}
+.v-cab .sum {
+  font-size: clamp(4rem, 6.4vw, 6.5rem);
+  margin: 1.25rem 0 1.5rem;
+}
+.pick {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 1rem;
+}
+.pick .seg button {
+  padding: 0 0.5rem;
+  font-size: 1rem;
+}
+.v-cab > .btn {
+  margin-top: auto;
+}
+.v-bot {
+  background: var(--mist2) !important;
+}
+.msg {
+  margin: 1.25rem 0 1rem;
+  padding: 1rem 1.125rem;
+  background: #fff;
+  min-height: 6.5rem;
+}
+.v-bot h4 {
+  margin-top: 1.75rem;
+  font-weight: 600;
+}
+.log li {
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--line-s);
+  color: var(--ink2);
+  font-size: 1rem;
+}
+.log li:first-child {
+  border-top: 0;
+  color: var(--g);
+}
+.v-app {
+  background: var(--g) !important;
+  color: var(--light);
+}
+.v-app .v-plan {
+  color: var(--light2);
+}
+.slots {
+  margin: 1.25rem 0;
+  border-top: 1px solid var(--line-d);
+}
+.slots li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 3.5rem;
+  border-bottom: 1px solid var(--line-d);
+}
+.slots .free {
+  color: var(--light2);
+}
+.slots button,
+.reset {
+  min-height: 2.75rem;
+  color: var(--brass);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.v-app .btn {
+  color: var(--g);
+}
+.reset {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+@media (hover: hover) {
+  .v-app .btn:not(:disabled):hover {
+    background: var(--mist2);
+    color: var(--g);
+  }
+}
+@media (max-width: 1000px) {
+  .views {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v-cab .sum {
+    position: static;
+  }
+}

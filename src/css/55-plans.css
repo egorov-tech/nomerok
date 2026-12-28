@@ -1,0 +1,205 @@
+/* Тарифы и таблица цен */
+.plans {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto 1fr;
+}
+.plans .plan {
+  grid-row: span 2;
+}
+.plans-a {
+  padding-bottom: 0;
+}
+.plans-n {
+  grid-area: 2/1;
+  margin-top: -1px;
+  display: flex;
+  flex-direction: column;
+}
+.plans-a .seg {
+  margin-top: 1.75rem;
+}
+.plans .plans-n ul {
+  margin-top: 0;
+}
+.more-l {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+.plans-n .note {
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+.first .cell {
+  padding-top: calc(var(--head) + clamp(2rem, 3.4vw, 3.25rem));
+}
+.first .plans-n {
+  padding-top: var(--cell);
+}
+.first h1 {
+  font-size: clamp(3.5rem, 5.6vw, 5.25rem);
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+}
+.plan.full {
+  background: var(--brass);
+}
+.plan.standard {
+  background: var(--mist2);
+}
+/* Три уровня: название и сумма, условия строками, кнопка */
+.plan .plan-t {
+  font: 800 2.5rem/1 var(--display);
+  letter-spacing: -0.005em;
+}
+.plans .plan .plan-t + p {
+  margin: 0.25rem 0 0;
+  max-width: none;
+  color: inherit;
+}
+.sum {
+  margin: 1.75rem 0 1.25rem;
+  font: 800 clamp(5.5rem, 8.6cqi, 8.25rem)/0.82 var(--display);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.kv > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line-s);
+  line-height: 1.35;
+}
+.kv dd {
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pr .btn {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding-inline: 0.75rem;
+}
+.plans ul {
+  margin-top: 1.5rem;
+}
+.plans li {
+  position: relative;
+  padding: 0.3125rem 0 0.3125rem 1.125rem;
+  line-height: 1.4;
+}
+.plans li:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8125rem;
+  width: 0.5rem;
+  height: 0.3125rem;
+  background: currentColor;
+}
+.gift {
+  margin-top: 1.75rem;
+  font-weight: 600;
+  font-size: 1.1875rem;
+}
+.price thead th {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: var(--g);
+}
+.price td b {
+  display: block;
+  font: 800 clamp(2.5rem, 4vw, 3.75rem)/0.95 var(--display);
+  white-space: nowrap;
+}
+.price td span {
+  color: var(--ink2);
+  font-size: 1rem;
+}
+@media (max-width: 1100px) {
+  .plans {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+  }
+  .plans-a,
+  .plans-n {
+    grid-area: auto/1/auto/-1;
+  }
+  .plans-a {
+    padding-bottom: var(--cell);
+  }
+  .plans .plan {
+    grid-row: auto;
+  }
+  .plans-n {
+    order: 1;
+    margin-top: 0;
+  }
+  .first .plan {
+    padding-top: var(--cell);
+  }
+}
+/* Телефон: тариф во всю ширину, слева условия, справа сумма. Обе суммы на одном экране с выбором срока */
+@media (max-width: 820px) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plans-a {
+    padding-block: 2rem 1.25rem;
+  }
+  .plans-a .seg {
+    margin-top: 1.125rem;
+  }
+  .first .plans-a {
+    padding-top: calc(var(--head) + 1.5rem);
+  }
+  .plans .plan {
+    position: relative;
+    padding: 1.25rem;
+  }
+  .plan .plan-t {
+    font-size: 2.25rem;
+  }
+  .sum {
+    position: absolute;
+    top: 1.375rem;
+    right: 1.25rem;
+    margin: 0;
+    font-size: clamp(3.5rem, 18.5vw, 5rem);
+  }
+  .kv {
+    margin-top: 1rem;
+  }
+  .kv > div {
+    padding: 0.4375rem 0;
+    font-size: 1rem;
+  }
+  .pr .btn {
+    margin-top: 0.625rem;
+    font-size: 1.1875rem;
+  }
+  .plans .plan .plan-t + p {
+    margin-top: 0.875rem;
+  }
+  .plans .plan ul {
+    margin-top: 1rem;
+  }
+  .plan.full li:nth-child(n + 4),
+  .plan.standard li:nth-child(n + 3) {
+    display: none;
+  }
+  .price thead th {
+    font-size: 0.9375rem;
+  }
+  .price :is(th, td) {
+    padding-right: 0.5rem;
+  }
+  .price td b {
+    font-size: clamp(1.875rem, 9.6vw, 2.5rem);
+  }
+  .price td span {
+    font-size: 0.9375rem;
+  }
+}

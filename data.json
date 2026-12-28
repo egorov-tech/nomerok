@@ -1,0 +1,9 @@
+{
+  "places": { "taken": 24, "total": 100 },
+  "prices": {
+    "standard": { "1": 100, "3": 270, "12": 960 },
+    "full": { "1": 200, "3": 540, "12": 1920 }
+  },
+  "traffic": { "standard": 100, "full": 200 },
+  "devices": 3
+}

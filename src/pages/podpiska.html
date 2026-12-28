@@ -1,0 +1,15 @@
+title: Тестовая подписка Wardex
+description: Проведите тестовую оплату и посмотрите, как одна подписка меняется в кабинете, боте и Mini App.
+---
+<section class="page-h demo-h"><h1>Тестовая подписка</h1><p class="lead">Проведите оплату и пришлите её уведомление ещё раз. Срок изменится один раз, и сразу во всех трёх окнах.</p><p class="demo-tag">Демо · без оплаты</p></section>
+<section class="sheet grid views"><h2 class="vh">Одно состояние в трёх окнах</h2>
+<div class="cell v-cab"><h3>Кабинет на сайте</h3><p class="v-plan" data-plan></p><p class="sum" data-left></p>
+<dl class="kv"><div><dt>Работает до</dt><dd data-until></dd></div><div><dt>Трафик</dt><dd data-traffic></dd></div><div><dt>Устройства</dt><dd data-count></dd></div></dl>
+<div class="pick"><div class="seg" role="group" aria-label="Тариф"><button type="button" data-choose="plan" value="standard">Стандартный</button><button type="button" data-choose="plan" value="full">Полный</button></div>
+<div class="seg" role="group" aria-label="Срок"><button type="button" data-choose="term" value="1">Месяц</button><button type="button" data-choose="term" value="3">3 месяца</button><button type="button" data-choose="term" value="12">Год</button></div></div>
+<button type="button" class="btn ink" data-pay>Провести тестовую оплату</button></div>
+<div class="cell v-bot"><h3>Бот в Telegram</h3><p class="msg" data-bot-text></p>
+<button type="button" class="btn brass" data-repeat data-needs>Прислать уведомление ещё раз</button>
+<h4>Что произошло</h4><ol class="log" data-log aria-live="polite"></ol></div>
+<div class="cell v-app"><h3>Mini App</h3><p class="v-plan"><span data-plan></span>, <span data-left></span></p><ul class="slots" data-devices></ul>
+<button type="button" class="btn white" data-add data-needs>Подключить устройство</button><button type="button" class="reset" data-reset>Начать заново</button></div></section>

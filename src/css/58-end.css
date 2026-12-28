@@ -1,0 +1,115 @@
+/* Последний блок с пластиной и нижняя кнопка на телефоне */
+.end {
+  background: var(--brass);
+  padding: var(--gap) var(--in);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: center;
+}
+.end h2 {
+  font-size: clamp(3.75rem, 10vw, 10rem);
+  line-height: 0.82;
+}
+.end p {
+  margin-top: 1.25rem;
+  font-size: 1.1875rem;
+  max-width: 30em;
+}
+.tag {
+  position: relative;
+  width: clamp(15rem, 27vw, 23.75rem);
+  aspect-ratio: 1.42;
+  border-radius: 1.875rem;
+  background: var(--g);
+  color: var(--brass);
+  display: grid;
+  place-items: center;
+  transform: rotate(-5deg);
+}
+.tag:before {
+  content: '';
+  position: absolute;
+  inset: 0.75rem;
+  border: 2px solid #d9a75c66;
+  border-radius: 1.25rem;
+}
+.tag i {
+  position: absolute;
+  top: 1.625rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--brass);
+}
+.tag b {
+  font-weight: 600;
+  font-size: clamp(6.875rem, 13vw, 11.5rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-top: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+.bar {
+  display: none;
+}
+@media (max-width: 820px) {
+  .end {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .end .btn {
+    width: 100%;
+  }
+  .tag {
+    justify-self: center;
+    width: min(16.25rem, 70vw);
+    grid-row: 1;
+  }
+  .tag b {
+    font-size: 7.375rem;
+  }
+  .bar {
+    display: flex;
+    position: fixed;
+    z-index: 6;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #1b222c;
+    color: var(--light2);
+    font-size: 1rem;
+    transform: translateY(101%);
+    visibility: hidden;
+    transition:
+      transform 0.28s var(--ease),
+      visibility 0s 0.28s;
+  }
+  .bar.on {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.28s var(--ease);
+  }
+  .bar .btn {
+    flex: 1;
+    min-height: 3.5rem;
+    padding: 0 clamp(0.75rem, 3.6vw, 1.125rem);
+    white-space: nowrap;
+  }
+}
+/* Самые узкие телефоны */
+@media (max-width: 359px) {
+  .tag b {
+    font-size: 6rem;
+  }
+  .apps li {
+    font-size: 0.875rem;
+  }
+  .foot nav a {
+    font-size: 0.875rem;
+  }
+  .tg {
+    font-size: 0.8125rem;
+  }
+}
