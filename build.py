@@ -40,7 +40,9 @@ def page(name, path, scripts, theme="light", head=""):
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         f'<title>{meta["title"]}</title><meta name="description" content="{meta["description"]}">'
         f'<meta name="theme-color" content="{"#10141A" if theme == "dark" else "#DDE3E9"}">'
-        f'<link rel="icon" type="image/svg+xml" href="{BASE}favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="{BASE}favicon-96.png">'
+        f'<link rel="icon" type="image/png" sizes="32x32" href="{BASE}mark-32.png">'
+        f'<link rel="icon" type="image/svg+xml" sizes="any" href="{BASE}mark.svg">'
+        f'<link rel="apple-touch-icon" sizes="180x180" href="{BASE}apple-touch-icon.png">'
         f'<link rel="preload" href="{BASE}fonts/Sofia-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>'
         f"<style>{CSS}</style>{head}</head>"
         f'<body class="{theme}">{typo(ui.header(BASE + path))}<main id="main">{typo(body)}</main>{typo(ui.footer())}{tags}</body></html>'
