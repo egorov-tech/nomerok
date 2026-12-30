@@ -7,8 +7,8 @@ import re
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
-BASE = os.environ.get("BASE_PATH", "/wardex-frontend/")
-REPO = "https://github.com/egorov-tech/wardex-frontend"
+BASE = os.environ.get("BASE_PATH", "/nomerok/")
+REPO = "https://github.com/egorov-tech/nomerok"
 
 data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
 PRICES = data["prices"]

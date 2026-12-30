@@ -1,4 +1,4 @@
-// Схема с выключателем: линии от приложений идут к выходу напрямую или через сервер
+// Схема с выключателем: линии от файлов идут на устройство или в хранилище
 const board = document.querySelector('.board');
 if (board) {
   const NS = 'http://www.w3.org/2000/svg';
@@ -42,7 +42,7 @@ if (board) {
     on = yes;
     board.classList.toggle('on', on);
     flip.setAttribute('aria-checked', on);
-    flip.lastElementChild.textContent = on ? 'Wardex включён' : 'Wardex выключен';
+    flip.lastElementChild.textContent = on ? 'Синхронизация включена' : 'Синхронизация выключена';
     hint.textContent = on ? hint.dataset.on : hint.dataset.off;
     if (!on) spare(false);
     cancelAnimationFrame(frame);

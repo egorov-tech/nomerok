@@ -1,7 +1,7 @@
 // Тестовая подписка: состояние хранится в этом браузере, наружу ничего не уходит
 import { addDevice, applyPayment, daysLeft, empty, removeDevice } from './subscription.js';
 
-const KEY = 'wardex-demo';
+const KEY = 'nomerok-demo';
 const NAMES = ['Телефон', 'Ноутбук', 'Телевизор'];
 const PLANS = { standard: 'Стандартный', full: 'Полный' };
 const data = JSON.parse(document.getElementById('demo-data').textContent);
@@ -41,8 +41,8 @@ function draw() {
   text('plan', active ? PLANS[state.plan] : 'Подписки нет');
   text('left', active ? left : '0 дней');
   text('until', active ? date(state.until) : 'после тестовой оплаты');
-  text('traffic', `${data.traffic[active ? state.plan : choice.plan]} ГБ в месяц`);
-  text('limit', `${data.traffic[choice.plan]} ГБ в месяц`);
+  text('storage', `${data.storage[active ? state.plan : choice.plan]} ГБ`);
+  text('limit', `${data.storage[choice.plan]} ГБ`);
   text('total', `Итого ${data.prices[choice.plan][choice.term].toLocaleString('ru-RU')} ₽`);
   text('count', `${state.devices.length} из ${data.devices}`);
   text('bot-text', active ? `Подписка «${PLANS[state.plan]}» работает до ${date(state.until)}. Осталось ${left}.` : 'Подписки пока нет. Выберите тариф и проведите тестовую оплату.');

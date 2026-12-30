@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Сборка демо: python3 build.py → dist/. Путь публикации задаёт BASE_PATH, по умолчанию /wardex-frontend/."""
+"""Сборка демо: python3 build.py → dist/. Путь публикации задаёт BASE_PATH, по умолчанию /nomerok/."""
 import hashlib
 import json
 import re
@@ -60,7 +60,7 @@ HERO = publish("hero", (SRC / "hero.js").read_text(encoding="utf-8"))
 shutil.copy(SRC / "subscription.js", DIST / "subscription.js")
 CABINET = publish("cabinet", (SRC / "cabinet.js").read_text(encoding="utf-8"))
 page("index", "", [SITE], "dark", f'<script>window.HERO="{BASE}{HERO}"</script>')
-state = json.dumps({"prices": data["prices"], "traffic": data["traffic"], "devices": data["devices"], "place": TAKEN + 1})
+state = json.dumps({"prices": data["prices"], "storage": data["storage"], "devices": data["devices"], "place": TAKEN + 1})
 page("podpiska", "podpiska/", [SITE, CABINET], head=f'<script type="application/json" id="demo-data">{state}</script>')
 page("404", "404.html", [SITE])
 print(f"Готово: {len(list(DIST.rglob('*.html')))} страницы, путь {BASE}")

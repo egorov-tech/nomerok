@@ -4,6 +4,6 @@
     "standard": { "1": 100, "3": 270, "12": 960 },
     "full": { "1": 200, "3": 540, "12": 1920 }
   },
-  "traffic": { "standard": 100, "full": 200 },
+  "storage": { "standard": 100, "full": 200 },
   "devices": 3
 }

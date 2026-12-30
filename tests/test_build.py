@@ -4,9 +4,9 @@ import re
 import unittest
 
 DIST = pathlib.Path(__file__).parent.parent / "dist"
-BASE = "/wardex-frontend/"
+BASE = "/nomerok/"
 # Внешними могут быть только ссылки на GitHub автора, ресурсы только свои
-OUTSIDE = re.compile(r"^https://github\.com/egorov-tech(/wardex-frontend)?$")
+OUTSIDE = re.compile(r"^https://github\.com/egorov-tech(/nomerok)?$")
 
 
 class Build(unittest.TestCase):
