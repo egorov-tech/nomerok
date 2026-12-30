@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# Новая отправка в ветку запроса отменяет прежнюю проверку, выкладка main идёт до конца
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
     runs-on: ubuntu-latest

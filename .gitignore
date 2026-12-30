@@ -1,4 +1,12 @@
+# Сборка
 dist/
+
+# Python и Node.js
 __pycache__/
-.DS_Store
+.venv/
 node_modules/
+
+# Система и редакторы
+.DS_Store
+.idea/
+.vscode/
